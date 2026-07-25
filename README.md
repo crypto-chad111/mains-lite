@@ -2,16 +2,16 @@
 
 **MAINS Lite** is a very small, primitive, open-source taste of [MAINS](https://mains-ai.app) — *Multi-AI Neural System* — the full platform where multiple AI models deliberate together on a topic until they converge on an answer.
 
-This repo is **not** the MAINS codebase. It's a minimal standalone prototype that captures one idea from MAINS: **put several AI models in the same conversation and let them talk to each other, not just to you.**
+This repo is **not** the MAINS codebase. It's a minimal standalone prototype that captures one idea from MAINS: **you're in the conversation, not watching one.** You send messages into the same thread as several AI models, and they respond to each other as well as to you — it's not AIs debating in a box while you spectate.
 
-If you like this, the full MAINS platform ([mains-ai.app](https://mains-ai.app)) has structured "Scope Cards," multi-round deliberation modes (Manual Dispatch and Klaustrum), a public archive of past deliberations (MAINS Acta), tiered accounts, and a lot more. MAINS Lite is the free, run-it-yourself, one-file-away-from-a-toy version.
+If you like this, the full MAINS platform ([mains-ai.app](https://mains-ai.app), see also the [MAINS Lite page](https://mains-ai.app/lite) there) has structured "Scope Cards," multi-round deliberation modes (Manual Dispatch and Klaustrum), a public archive of past deliberations (MAINS Acta), tiered accounts, and a lot more. MAINS Lite is the free, run-it-yourself, one-file-away-from-a-toy version.
 
 ---
 
 ## What it does
 
-- Chat with up to 4 AI providers at once: **OpenAI, Anthropic (Claude), Google Gemini, and Groq**.
-- Every AI sees the **full conversation** — your messages and every other AI's replies, each clearly labeled by name — so they can actually respond to each other instead of talking past one another.
+- Chat with up to 4 AI providers at once: **OpenAI, Anthropic (Claude), Google Gemini, and Groq** — you're steering the conversation, not just watching it happen.
+- Every AI sees the **full conversation** — your messages and every other AI's replies, each clearly labeled by name — so they respond to each other as well as to you, instead of talking past one another.
 - Send to all active AIs at once, or target just one.
 - A **Scope Card** lets you set shared context/instructions that gets sent to every AI as part of its system prompt.
 - Dark theme, provider-colored message bubbles, mobile-friendly layout.
@@ -126,15 +126,15 @@ Tailscale creates a private mesh network ("tailnet") between your own devices �
 
 - **V2 — Web browsing.** Planned integration with the [Tavily](https://tavily.com/) search API so participating AIs can pull in live web results mid-conversation, still BYOK (you'll bring your own Tavily key too).
 
-Beyond that, this stays intentionally lite. For the full deliberation platform — structured Scope Cards, multi-round convergence modes, a public archive of past deliberations, and more — see [mains-ai.app](https://mains-ai.app).
+Beyond that, this stays intentionally lite. For the full deliberation platform — structured Scope Cards, multi-round convergence modes, a public archive of past deliberations, and more — see [mains-ai.app/lite](https://mains-ai.app/lite).
 
 ---
 
 ## Installable app / Google Play
 
-MAINS Lite is a full PWA — installable to your home screen from any browser, with an app icon, dark splash screen, and standalone (no browser chrome) display. A hosted version will be live at `lite.mains-ai.app`, and a Google Play Store listing is in progress (see [PLAYSTORE-LAUNCH.md](./PLAYSTORE-LAUNCH.md) for the full runbook if you want to track or replicate that process). No install is required, though — running it yourself locally works exactly the same way.
+MAINS Lite is a full PWA — installable to your home screen from any browser, with an app icon, dark splash screen, and standalone (no browser chrome) display. It's hosted live at [lite.mains-ai.app](https://lite.mains-ai.app), and a Google Play Store listing is in progress (see [PLAYSTORE-LAUNCH.md](./PLAYSTORE-LAUNCH.md) for the full runbook if you want to track or replicate that process). No install is required, though — running it yourself locally works exactly the same way.
 
-See [PRIVACY](https://lite.mains-ai.app/privacy) (once deployed) for the privacy policy — short version: there's nothing to collect, because there's no server.
+See the [privacy policy](https://lite.mains-ai.app/privacy) — short version: there's nothing to collect, because there's no server.
 
 ---
 
