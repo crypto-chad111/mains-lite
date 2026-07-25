@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ai-openai: #10a37f;
+  --ai-anthropic: #d97706;
+  --ai-gemini: #4285f4;
+  --ai-groq: #8b5cf6;
+}
+
+body {
+  @apply bg-gray-950 text-gray-100 antialiased;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  @apply bg-gray-700 rounded-full;
+}
