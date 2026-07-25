@@ -48,7 +48,7 @@ export default function ApiKeySetup({ onSaved }: ApiKeySetupProps) {
               type={showKeys ? "text" : "password"}
               value={keys[p.id]}
               onChange={e => updateKey(p.id, e.target.value)}
-              placeholder={`sk-... (${p.label} API key)`}
+              placeholder={`${p.keyHint} (${p.label} API key)`}
               className="block w-full rounded-lg border border-gray-700 bg-gray-800 text-gray-100 placeholder:text-gray-500 px-3 py-2.5 text-sm focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
             />
           </div>
