@@ -5,13 +5,15 @@ export interface ProviderConfig {
   label: string
   color: string
   defaultModel: string
+  /** Example prefix for this provider's API keys, shown as input placeholder text. */
+  keyHint: string
 }
 
 export const PROVIDERS: ProviderConfig[] = [
-  { id: "openai", label: "OpenAI", color: "var(--ai-openai)", defaultModel: "gpt-4o-mini" },
-  { id: "anthropic", label: "Anthropic", color: "var(--ai-anthropic)", defaultModel: "claude-haiku-4-5-20251001" },
-  { id: "gemini", label: "Gemini", color: "var(--ai-gemini)", defaultModel: "gemini-flash-latest" },
-  { id: "groq", label: "Groq", color: "var(--ai-groq)", defaultModel: "llama-3.3-70b-versatile" },
+  { id: "openai", label: "OpenAI", color: "var(--ai-openai)", defaultModel: "gpt-4o-mini", keyHint: "sk-..." },
+  { id: "anthropic", label: "Anthropic", color: "var(--ai-anthropic)", defaultModel: "claude-haiku-4-5-20251001", keyHint: "sk-ant-..." },
+  { id: "gemini", label: "Gemini", color: "var(--ai-gemini)", defaultModel: "gemini-flash-latest", keyHint: "AIza... or AQ..." },
+  { id: "groq", label: "Groq", color: "var(--ai-groq)", defaultModel: "llama-3.3-70b-versatile", keyHint: "gsk_..." },
 ]
 
 export interface Message {
