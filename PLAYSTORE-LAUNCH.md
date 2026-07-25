@@ -2,7 +2,11 @@
 
 Complete runbook for shipping MAINS Lite to the Play Store as a Trusted Web
 Activity (TWA), using [PWABuilder](https://www.pwabuilder.com/) — the same
-tool and process used for the main MAINS app. Written 2026-07-25.
+tool and process used for the main MAINS app. Written 2026-07-25, last
+updated 2026-07-26.
+
+**Current status: `lite.mains-ai.app` is live** and connected to this repo's
+`main` branch for auto-deploy on Netlify — pick up at step 1 below.
 
 MAINS Lite is much simpler to ship than the main MAINS app: no login, no
 backend, no billing, no server-side data collection at all. Most of the Play
@@ -11,19 +15,21 @@ doesn't apply here.
 
 ---
 
-## 0. What is already done in this repo (branch `feat/playstore-prep`)
+## 0. What is already done (all merged and live on `lite.mains-ai.app`)
 
 | Item | Status |
 |---|---|
-| `public/manifest.json` | ✅ Full PWA manifest — name, icons, `display: standalone`, theme/background colors |
-| `public/sw.js` | ✅ Minimal service worker (cache-first for static assets, network-first with offline fallback otherwise) registered in `src/app/layout.tsx` |
+| `public/manifest.json` | ✅ Full PWA manifest — name, icons, `display: standalone`, theme/background colors, `categories`, `launch_handler: navigate-existing`, `display_override`, `related_applications` pointing at `app.mains_ai.lite` |
+| `public/sw.js` | ✅ Minimal service worker (cache-first for static assets, network-first with offline fallback otherwise) registered in `src/app/layout.tsx`. Confirmed registering correctly in the live production bundle — if PWABuilder's scanner still flags "no service worker detected," that's a scanner false-negative (a page is never controlled by its own first-visit registration, per spec), not a real gap. |
 | Icons: `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `favicon-32.png` | ✅ Generated — same neural-network mark as MAINS, but with 4 nodes (one per provider: OpenAI, Anthropic, Gemini, Groq) instead of 3, dashed "lite" connections |
 | `public/.well-known/assetlinks.json` | ✅ Created — **two placeholder fingerprints you must replace** (steps 3 & 6 below) |
+| `lite.mains-ai.app` | ✅ **Live** — Netlify site connected to this repo's `main` branch, auto-deploys on every push. Custom domain and SSL confirmed working. |
+| `/privacy` page | ✅ Live at `https://lite.mains-ai.app/privacy` |
 
-**These changes must be merged and deployed to `lite.mains-ai.app` (Netlify)
-BEFORE the Play review**, because Google fetches
-`https://lite.mains-ai.app/.well-known/assetlinks.json` and
-`https://lite.mains-ai.app/manifest.json` live.
+Google fetches `https://lite.mains-ai.app/.well-known/assetlinks.json` and
+`https://lite.mains-ai.app/manifest.json` live during Play review, so any
+further changes to either file just need a normal merge to `main` — no
+separate deploy step required.
 
 ---
 
@@ -183,8 +189,7 @@ without these):
 
 This is the section where MAINS Lite is much simpler than the main app:
 
-- **Privacy policy**: `https://lite.mains-ai.app/privacy` — page already
-  exists at `src/app/privacy/page.tsx`, just needs the subdomain deployed.
+- **Privacy policy**: `https://lite.mains-ai.app/privacy` — live now.
 - **Ads**: No.
 - **App access**: All functionality is available without login — choose "All
   functionality is available without special access."
@@ -212,26 +217,36 @@ Nothing to gate, nothing to declare here.
 
 ## 11. Rollout sequence
 
-1. Merge this branch → Netlify deploy of `lite.mains-ai.app` → verify curl
-   check (step 3).
-2. Internal testing release → install-test checklist (step 7).
+1. ✅ Done — `lite.mains-ai.app` is live, connected to `main` for auto-deploy.
+   Sanity-checked via curl (step 3's check).
+2. **← Start here.** Run PWABuilder against `https://lite.mains-ai.app`
+   (step 1), download the package, paste the first fingerprint into
+   `assetlinks.json` (step 3), then upload to Internal testing (step 5) and
+   run the install-test checklist (step 7).
 3. Fix the second fingerprint (step 6) — re-run install test; address bar
    gone.
-4. Fill store listing + app content (steps 8–9), including the `/privacy`
-   page this needs.
+4. Fill store listing + app content (steps 8–9) — copy is pre-drafted below,
+   but the feature graphic and screenshots still need to be made (see
+   Known gaps).
 5. If the 12-tester/14-day rule applies: promote to **Closed testing**,
    recruit 12 testers, wait out the window (keep them opted in).
 6. Apply for / promote to **Production**. First review typically takes
    1–7 days for a new app.
 7. After approval: bump `version code` in PWABuilder for every future
    `.aab` (re-download package, upload new release). Ordinary web changes to
-   this app ship instantly via the PWA — only manifest/TWA-shell changes need
-   a new `.aab`.
+   this app ship instantly via the PWA (auto-deployed from `main`) — only
+   manifest/TWA-shell changes need a new `.aab`.
 
 ## 12. Known gaps / decisions for you
 
-- **`lite.mains-ai.app` isn't live yet** — needs a Netlify site connected to
-  this repo and the subdomain pointed at it before any of the above can
-  proceed.
-- **Feature graphic (1024×500)** and **phone screenshots** don't exist yet.
-- Everything else is scripted above.
+- **Feature graphic (1024×500)** and **phone screenshots** don't exist yet
+  — these are the only hard blockers left before a Play Console submission
+  can be completed. Everything else (subdomain, manifest, service worker,
+  privacy page, store copy) is done or scripted above.
+- PWABuilder's manifest score will likely still flag a handful of optional
+  "enhancement"-tier suggestions (widgets, `edge_side_panel`,
+  `windows-control-overlay`, `tabbed` display, `share_target`, `shortcuts`,
+  `file_handlers`, `protocol_handlers`) — these are Windows-desktop PWA
+  features or require app functionality (file import, shareable content)
+  this deliberately minimal app doesn't have. Safe to ignore; they don't
+  block Play Store packaging.
