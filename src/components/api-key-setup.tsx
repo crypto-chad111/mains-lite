@@ -64,7 +64,8 @@ export default function ApiKeySetup({ onSaved }: ApiKeySetupProps) {
       </button>
 
       <p className="text-xs text-gray-500 text-center">
-        Keys are stored only in your browser&apos;s local storage. Never sent to any server.
+        Keys are stored only in your browser&apos;s local storage. Never sent to any server.{" "}
+        <a href="/privacy" className="text-gray-400 hover:text-gray-300 underline">Privacy policy</a>
       </p>
     </div>
   )

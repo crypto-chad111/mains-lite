@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <rect width="512" height="512" rx="112" fill="#070B0F"/>
+  <!-- 4 nodes = 4 providers (OpenAI, Anthropic, Gemini, Groq), "lite" thin dashed connections -->
+  <g stroke-linecap="round">
+    <line x1="256" y1="256" x2="100" y2="100" stroke="white" stroke-width="16" stroke-opacity="0.75" stroke-dasharray="4 18"/>
+    <line x1="256" y1="256" x2="412" y2="100" stroke="white" stroke-width="16" stroke-opacity="0.75" stroke-dasharray="4 18"/>
+    <line x1="256" y1="256" x2="100" y2="412" stroke="white" stroke-width="16" stroke-opacity="0.75" stroke-dasharray="4 18"/>
+    <line x1="256" y1="256" x2="412" y2="412" stroke="white" stroke-width="16" stroke-opacity="0.75" stroke-dasharray="4 18"/>
+  </g>
+  <circle cx="100" cy="100" r="52" fill="#10a37f"/> <!-- OpenAI -->
+  <circle cx="412" cy="100" r="52" fill="#d97706"/> <!-- Anthropic -->
+  <circle cx="100" cy="412" r="52" fill="#4285f4"/> <!-- Gemini -->
+  <circle cx="412" cy="412" r="52" fill="#8b5cf6"/> <!-- Groq -->
+  <circle cx="256" cy="256" r="40" fill="white" fill-opacity="0.15"/>
+</svg>
