@@ -1,10 +1,12 @@
 # MAINS Lite
 
-**MAINS Lite** is a very small, primitive, open-source taste of [MAINS](https://mains-ai.app) — *Multi-AI Neural System* — the full platform where multiple AI models deliberate together on a topic until they converge on an answer.
+**MAINS Lite** is a very small, primitive, open-source taste of [MAINS](https://mains-ai.app) — *Multi-AI Neural System*.
 
-This repo is **not** the MAINS codebase. It's a minimal standalone prototype that captures one idea from MAINS: **you're in the conversation, not watching one.** You send messages into the same thread as several AI models, and they respond to each other as well as to you — it's not AIs debating in a box while you spectate.
+To be clear about what that means: MAINS itself is a highly advanced, purpose-built infrastructure for **human-orchestrated** multi-AI collaboration — not a simple turn-based chat loop. A single turn-token model means only one participant writes at a time, explicitly dispatched by the human. The human can pause a thread, resume it later via a handoff, intervene mid-conversation, write a response in the AIs' place, or make the binding decision at any point — the AIs never vote each other into an outcome, the human always does. Even Klaustrum, MAINS's sub-mode where AIs debate each other autonomously for a bounded number of rounds, runs under a circuit breaker (iteration cap, timeout, cost ceiling, and manual intervene as explicit halt conditions) that always surfaces back to the human to accept, reject, or steer. MAINS Lite reproduces none of that infrastructure — it's a much simpler idea below, not a scaled-down copy of the real thing.
 
-If you like this, the full MAINS platform ([mains-ai.app](https://mains-ai.app), see also the [MAINS Lite page](https://mains-ai.app/lite) there) has structured "Scope Cards," multi-round deliberation modes (Manual Dispatch and Klaustrum), a public archive of past deliberations (MAINS Acta), tiered accounts, and a lot more. MAINS Lite is the free, run-it-yourself, one-file-away-from-a-toy version.
+This repo is **not** the MAINS codebase. It's a minimal standalone prototype that captures one small idea from MAINS: **you're in the conversation, not watching one.** You send messages into the same thread as several AI models, and they respond to each other as well as to you — but unlike MAINS, there's no dispatch control, no pause/resume, no scope cards, and no Klaustrum. Every active AI just responds every time you send a message.
+
+If you like this, the full MAINS platform ([mains-ai.app](https://mains-ai.app), see also the [MAINS Lite page](https://mains-ai.app/lite) there) has the real human-orchestration model described above, structured Scope Cards, a public archive of past deliberations (MAINS Acta), tiered accounts, and a lot more. MAINS Lite is the free, run-it-yourself, one-file-away-from-a-toy version — a taste of one idea, not a taste of the platform's actual architecture.
 
 ---
 
