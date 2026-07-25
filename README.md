@@ -130,6 +130,14 @@ Beyond that, this stays intentionally lite. For the full deliberation platform �
 
 ---
 
+## Installable app / Google Play
+
+MAINS Lite is a full PWA — installable to your home screen from any browser, with an app icon, dark splash screen, and standalone (no browser chrome) display. A hosted version will be live at `lite.mains-ai.app`, and a Google Play Store listing is in progress (see [PLAYSTORE-LAUNCH.md](./PLAYSTORE-LAUNCH.md) for the full runbook if you want to track or replicate that process). No install is required, though — running it yourself locally works exactly the same way.
+
+See [PRIVACY](https://lite.mains-ai.app/privacy) (once deployed) for the privacy policy — short version: there's nothing to collect, because there's no server.
+
+---
+
 ## Tutorial
 
 See [TUTORIAL.md](./TUTORIAL.md) for a full first-time walkthrough of the interface.
