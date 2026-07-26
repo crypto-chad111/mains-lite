@@ -5,7 +5,7 @@
       "namespace": "android_app",
       "package_name": "app.mains_ai.lite",
       "sha256_cert_fingerprints": [
-        "REPLACE_WITH_PWABUILDER_SIGNING_KEY_SHA256",
+        "65:CA:0C:DA:08:32:F1:54:26:65:5A:BB:A6:77:33:DB:77:F5:77:1A:48:59:F7:F6:9C:63:F0:1D:60:5F:62:8A",
         "REPLACE_WITH_PLAY_APP_SIGNING_SHA256"
       ]
     }
