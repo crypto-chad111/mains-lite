@@ -5,9 +5,10 @@ import { PROVIDERS, type ApiKeyMap, loadKeys, saveKeys } from "@/lib/providers"
 
 interface ApiKeySetupProps {
   onSaved: () => void
+  onCancel?: () => void
 }
 
-export default function ApiKeySetup({ onSaved }: ApiKeySetupProps) {
+export default function ApiKeySetup({ onSaved, onCancel }: ApiKeySetupProps) {
   const [keys, setKeys] = useState<ApiKeyMap>({ openai: "", anthropic: "", gemini: "", groq: "" })
   const [showKeys, setShowKeys] = useState(false)
 
@@ -29,7 +30,18 @@ export default function ApiKeySetup({ onSaved }: ApiKeySetupProps) {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-gray-100">API Keys</h2>
+        <div className="flex items-center gap-2">
+          {onCancel && (
+            <button
+              onClick={onCancel}
+              className="text-xs text-gray-500 hover:text-gray-300 -ml-1 px-1"
+              aria-label="Back to chat"
+            >
+              ← Back
+            </button>
+          )}
+          <h2 className="text-lg font-semibold text-gray-100">API Keys</h2>
+        </div>
         <button
           onClick={() => setShowKeys(!showKeys)}
           className="text-xs text-gray-500 hover:text-gray-300"

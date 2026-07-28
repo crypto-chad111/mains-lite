@@ -1,12 +1,14 @@
 "use client"
 
-import { useState, useCallback, useMemo, useEffect } from "react"
+import { useState, useCallback, useMemo, useEffect, useRef } from "react"
 import { type Message, type ProviderId, type ApiKeyMap, PROVIDERS, loadKeys, dispatchToProvider } from "@/lib/providers"
+import { downloadSession, readSessionFile } from "@/lib/session-file"
 import ApiKeySetup from "@/components/api-key-setup"
 import ScopeCard from "@/components/scope-card"
 import ParticipantToggles from "@/components/participant-toggles"
 import ChatArea from "@/components/chat-area"
 import MessageInput from "@/components/message-input"
+import { AboutView } from "@/components/about-view"
 
 let messageCounter = 0
 
@@ -17,16 +19,17 @@ function makeId(): string {
 
 export default function Home() {
   const [keys, setKeys] = useState<ApiKeyMap>({ openai: "", anthropic: "", gemini: "", groq: "" })
-  const [showSetup, setShowSetup] = useState(true)
+  const [view, setView] = useState<"chat" | "keys" | "about">("keys")
   const [scope, setScope] = useState("")
   const [activeProviders, setActiveProviders] = useState<Set<ProviderId>>(new Set())
   const [messages, setMessages] = useState<Message[]>([])
   const [loading, setLoading] = useState(false)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
     const saved = loadKeys()
     setKeys(saved)
-    setShowSetup(!Object.values(saved).some(k => k.trim().length > 0))
+    setView(Object.values(saved).some(k => k.trim().length > 0) ? "chat" : "keys")
   }, [])
 
   const hasAnyKey = useMemo(() => Object.values(keys).some(k => k.trim().length > 0), [keys])
@@ -34,13 +37,44 @@ export default function Home() {
   const handleKeysSaved = useCallback(() => {
     const saved = loadKeys()
     setKeys(saved)
-    setShowSetup(false)
+    setView("chat")
     const initialActive = new Set<ProviderId>()
     for (const p of PROVIDERS) {
       if (saved[p.id].trim().length > 0) initialActive.add(p.id)
     }
     setActiveProviders(initialActive)
   }, [])
+
+  const handleCancelKeys = useCallback(() => {
+    setView("chat")
+  }, [])
+
+  const handleSaveSession = useCallback(() => {
+    downloadSession(scope, Array.from(activeProviders), messages)
+  }, [scope, activeProviders, messages])
+
+  const handleLoadClick = useCallback(() => {
+    fileInputRef.current?.click()
+  }, [])
+
+  const handleLoadFileChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    e.target.value = ""
+    if (!file) return
+
+    if (messages.length > 0 && !window.confirm("Loading a session replaces your current conversation. Continue?")) {
+      return
+    }
+
+    try {
+      const session = await readSessionFile(file)
+      setScope(session.scope)
+      setActiveProviders(new Set(session.activeProviders))
+      setMessages(session.messages)
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : "Couldn't load that session file.")
+    }
+  }, [messages])
 
   const toggleProvider = useCallback((id: ProviderId) => {
     setActiveProviders(prev => {
@@ -103,7 +137,7 @@ export default function Home() {
     setLoading(false)
   }, [activeProviders, keys, messages, scope])
 
-  if (showSetup) {
+  if (view === "keys") {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-950 to-gray-900 p-4">
         <div className="w-full max-w-md">
@@ -117,11 +151,15 @@ export default function Home() {
             <p className="text-sm text-gray-500 mt-1">Unified Multi-AI Dispatch</p>
           </div>
           <div className="rounded-2xl bg-gray-900 p-6 shadow-lg border border-gray-800">
-            <ApiKeySetup onSaved={handleKeysSaved} />
+            <ApiKeySetup onSaved={handleKeysSaved} onCancel={hasAnyKey ? handleCancelKeys : undefined} />
           </div>
         </div>
       </div>
     )
+  }
+
+  if (view === "about") {
+    return <AboutView onBack={() => setView("chat")} />
   }
 
   return (
@@ -141,19 +179,47 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-2">
             {hasAnyKey && (
-              <button
-                onClick={() => {
-                  setMessages([])
-                  setScope("")
-                  setActiveProviders(new Set())
-                }}
-                className="text-xs text-gray-500 hover:text-red-400 transition-colors px-2 py-1"
-              >
-                Clear
-              </button>
+              <>
+                <button
+                  onClick={() => {
+                    setMessages([])
+                    setScope("")
+                    setActiveProviders(new Set())
+                  }}
+                  className="text-xs text-gray-500 hover:text-red-400 transition-colors px-2 py-1"
+                >
+                  Clear
+                </button>
+                <button
+                  onClick={handleSaveSession}
+                  disabled={messages.length === 0 && scope.trim().length === 0}
+                  className="text-xs text-gray-500 hover:text-gray-100 transition-colors px-2 py-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:text-gray-500"
+                >
+                  Save
+                </button>
+                <button
+                  onClick={handleLoadClick}
+                  className="text-xs text-gray-500 hover:text-gray-100 transition-colors px-2 py-1"
+                >
+                  Load
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="application/json,.json"
+                  onChange={handleLoadFileChange}
+                  className="hidden"
+                />
+              </>
             )}
             <button
-              onClick={() => setShowSetup(true)}
+              onClick={() => setView("about")}
+              className="rounded-lg border border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 transition-colors"
+            >
+              About
+            </button>
+            <button
+              onClick={() => setView("keys")}
               className="rounded-lg border border-gray-700 px-3 py-1.5 text-xs font-medium text-gray-300 hover:bg-gray-800 transition-colors"
             >
               Keys
