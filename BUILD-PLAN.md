@@ -285,7 +285,18 @@ changes — switching views never resets conversation state.
   or recomputing `activeProviders` — this is the actual fix for the
   state-loss bug described above.
 - Header gained an `About` button next to `Keys`, both always visible.
+- Auto-incrementing version number on the About page footer: `next.config.js`
+  sets `NEXT_PUBLIC_APP_VERSION` to `1.{git rev-list --count HEAD}.0` at
+  build time, mirroring the main MAINS repo's own versioning exactly —
+  rendered as `© {year} MAINS Lite · v{version}`. Git's commit count only
+  ever increases, so there's nothing to remember to bump.
 
 **Verified live:** entering a key → sending a message → opening About →
 clicking "Back to chat" → scope text and message history both intact;
-same result opening Keys → clicking "← Back".
+same result opening Keys → clicking "← Back". Version string confirmed
+rendering correctly (`v1.22.0` as of this commit) in an isolated build —
+the first attempt hit a stale-`.next`-cache false negative (see the git
+log's own comment in `next.config.mjs` in the main MAINS repo for the same
+footgun previously documented there), resolved by building from a clean
+scratch copy rather than sharing this repo's dev-server `.next` dir with a
+concurrent production build.
