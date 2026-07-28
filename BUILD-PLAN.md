@@ -28,7 +28,8 @@ Sprint 5  — Content accuracy pass (marketing + README copy) ✅ SHIPPED
 Sprint 6  — Hosting: lite.mains-ai.app live ✅ SHIPPED
 Sprint 7  — Google Play Store submission 🟡 IN PROGRESS
 Sprint 8  — UI polish: header title + input size ✅ SHIPPED
-Sprint 9  — Save to File: cross-device session save/load ⬜ SCOPED
+Sprint 9  — Save to File: cross-device session save/load ✅ SHIPPED
+Sprint 10 — About page + Keys/About non-destructive navigation ✅ SHIPPED
 ```
 
 ---
@@ -186,7 +187,7 @@ Still open:
 
 ---
 
-## Sprint 9 — Save to File: cross-device session save/load ⬜ SCOPED
+## Sprint 9 — Save to File: cross-device session save/load ✅ SHIPPED
 
 **Goal:** Let a user save the current conversation to a file, and load a
 previously saved one back — working identically on desktop, mobile, and
@@ -216,13 +217,12 @@ choice for a "works on mobile/PC/tablet" requirement.
 }
 ```
 
-**UI entry points** (per founder's screenshot reference — the empty space
-to the right of the provider toggle row):
-- **Save Session** button — right-aligned in the same row as the provider
-  toggles (`participant-toggles.tsx`'s container, or the row wrapping it in
-  `page.tsx`, switched to `justify-between`)
-- **Load Session** — a paired control in the same spot (icon button, or a
-  small menu) that opens the file picker
+**UI entry points (as shipped):** `Save` and `Load` text buttons in the
+persistent chat header, next to `Clear`/`About`/`Keys` — not in the provider
+toggle row as originally sketched from the founder's screenshot. Session
+controls only appear once at least one API key is saved (same gating as
+`Clear`), since there's nothing meaningful to save/load before that. `Load`
+opens a hidden `<input type="file">` via a ref.
 
 **Scope decisions:**
 - Single current-session export/import only — no in-app multi-session
@@ -234,10 +234,69 @@ to the right of the provider toggle row):
   validate `version`/shape before applying.
 
 **Definition of done:**
-- [ ] "Save Session" downloads a correctly-shaped JSON file with the
+- [x] "Save Session" downloads a correctly-shaped JSON file with the
       current scope, messages, and active providers — no keys included
-- [ ] "Load Session" restores scope/messages/toggles from a previously
-      saved file
-- [ ] Verified working on a real save→reload round trip on desktop and on
-      an actual mobile browser (not just desktop DevTools' mobile emulation)
-- [ ] A malformed file shows an error, not a crash
+- [x] "Load Session" restores scope/messages/toggles from a previously
+      saved file, with a confirm-before-overwrite prompt when there's an
+      existing non-empty conversation
+- [x] Verified: validation logic round-trips a well-formed file and
+      rejects wrong version / missing scope / corrupt messages / non-object
+      input with a clear message, not a crash; the real `handleLoadFileChange`
+      wired to the hidden file input verified end-to-end in a live browser
+      session (scope/messages/providers all correctly replaced)
+- [ ] Not yet verified on an actual mobile browser (only desktop so far)
+
+**Implementation:** `src/lib/session-file.ts` (`SessionFileV1`,
+`parseSessionFile`, `downloadSession`, `readSessionFile`).
+
+---
+
+## Sprint 10 — About page + Keys/About non-destructive navigation ✅ SHIPPED
+
+**Goal:** Give the app an in-app "About" entry point (next to `Keys`) with a
+full, scrollable description of MAINS Lite adapted from the
+`mains-ai.app/lite` marketing page — and fix a real bug this surfaced: there
+was no way to open `Keys` and back out of it without silently recomputing
+`activeProviders` from scratch, losing the user's manual provider-toggle
+choices even though messages/scope survived.
+
+**State model change:** `page.tsx`'s `showSetup: boolean` became
+`view: "chat" | "keys" | "about"`. `messages`/`scope`/`activeProviders` all
+still live in the parent `Home` component and are untouched by `view`
+changes — switching views never resets conversation state.
+
+**What shipped:**
+- `src/components/about-view.tsx` — hero, feature grid, BYOK section,
+  self-host/hosted-version section, and a "Want the real thing?" CTA,
+  adapted from `lite-content.tsx`'s copy (re-themed with this app's own dark
+  Tailwind palette, not the marketing site's CSS-variable classes). Kept:
+  the GitHub repo link, the hosted-version link, the MAINS-about and
+  MAINS-demo links (rewritten as absolute `https://mains-ai.app/...` URLs
+  since they're relative paths on a different origin there). Added: a
+  `Privacy policy` link to this app's own `/privacy` route (previously only
+  reachable from the Keys screen). Skipped: the marketing site's own
+  shared footer (ToS/contact for the main platform) — that was never part
+  of `lite-content.tsx`'s own content to begin with, so nothing needed
+  stripping.
+- `ApiKeySetup` gained an optional `onCancel` prop — renders a `← Back`
+  control when passed. The parent only passes it once `hasAnyKey` is true
+  (first-time onboarding with zero keys has nowhere sensible to back out
+  to). Canceling calls `setView("chat")` directly, without touching `keys`
+  or recomputing `activeProviders` — this is the actual fix for the
+  state-loss bug described above.
+- Header gained an `About` button next to `Keys`, both always visible.
+- Auto-incrementing version number on the About page footer: `next.config.js`
+  sets `NEXT_PUBLIC_APP_VERSION` to `1.{git rev-list --count HEAD}.0` at
+  build time, mirroring the main MAINS repo's own versioning exactly —
+  rendered as `© {year} MAINS Lite · v{version}`. Git's commit count only
+  ever increases, so there's nothing to remember to bump.
+
+**Verified live:** entering a key → sending a message → opening About →
+clicking "Back to chat" → scope text and message history both intact;
+same result opening Keys → clicking "← Back". Version string confirmed
+rendering correctly (`v1.22.0` as of this commit) in an isolated build —
+the first attempt hit a stale-`.next`-cache false negative (see the git
+log's own comment in `next.config.mjs` in the main MAINS repo for the same
+footgun previously documented there), resolved by building from a clean
+scratch copy rather than sharing this repo's dev-server `.next` dir with a
+concurrent production build.
