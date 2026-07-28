@@ -188,6 +188,9 @@ export function AboutView({ onBack }: AboutViewProps) {
               MAINS Lite is an independent, primitive hobby prototype — not an official MAINS product
               release.
             </p>
+            <p className="text-[11px] text-gray-600">
+              © {new Date().getFullYear()} MAINS Lite · v{process.env.NEXT_PUBLIC_APP_VERSION ?? "1.0.0"}
+            </p>
           </section>
         </div>
       </div>
