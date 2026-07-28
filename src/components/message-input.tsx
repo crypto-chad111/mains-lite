@@ -37,7 +37,7 @@ export default function MessageInput({ onSend, disabled, hasActiveProviders }: M
             onChange={e => setText(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={hasActiveProviders ? "Type a message... (Enter to send, Shift+Enter for new line)" : "Toggle at least one AI above to start chatting"}
-            rows={1}
+            rows={3}
             disabled={disabled || !hasActiveProviders}
             className="block w-full rounded-xl border border-gray-700 bg-gray-800 text-gray-100 placeholder:text-gray-500 px-4 py-2.5 text-sm resize-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none disabled:bg-gray-900 disabled:text-gray-600"
           />
