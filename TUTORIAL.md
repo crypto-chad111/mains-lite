@@ -14,7 +14,7 @@ Paste your API keys into any providers you want to use, then click **"Save Keys 
 
 ### 2. Main chat interface
 
-The header shows **"MAINS Chat"** on the left, with a **Keys** button and **Clear** button on the right.
+The header shows **"MAINS Lite"** on the left, with a **Keys** button and **Clear** button on the right.
 
 Below the header you'll see:
 

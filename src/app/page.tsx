@@ -135,7 +135,7 @@ export default function Home() {
               </svg>
             </div>
             <div>
-              <h1 className="text-sm font-bold text-gray-100">MAINS Chat</h1>
+              <h1 className="text-sm font-bold text-gray-100">MAINS Lite</h1>
               <p className="text-[11px] text-gray-500">Multi-AI Dispatch</p>
             </div>
           </div>
