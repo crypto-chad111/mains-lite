@@ -165,19 +165,19 @@ export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-gray-950">
       <header className="bg-gray-900 border-b border-gray-800 px-4 py-3 shrink-0">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
+        <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-y-2">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-sm">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-sm shrink-0">
               <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
             <div>
-              <h1 className="text-sm font-bold text-gray-100">MAINS Lite</h1>
-              <p className="text-[11px] text-gray-500">Multi-AI Dispatch</p>
+              <h1 className="text-sm font-bold text-gray-100 whitespace-nowrap">MAINS Lite</h1>
+              <p className="text-[11px] text-gray-500 whitespace-nowrap">Multi-AI Dispatch</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-1">
             {hasAnyKey && (
               <>
                 <button

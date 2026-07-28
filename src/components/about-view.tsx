@@ -13,6 +13,15 @@ interface AboutViewProps {
   onBack: () => void
 }
 
+/** Marks a link as leaving the app entirely (opens a different site in the browser). */
+function ExternalLinkIcon() {
+  return (
+    <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+    </svg>
+  )
+}
+
 const FEATURES: { label: string; body: string }[] = [
   {
     label: "You're in the conversation, not watching one",
@@ -71,9 +80,10 @@ export function AboutView({ onBack }: AboutViewProps) {
                 href="https://github.com/crypto-chad111/mains-lite"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block rounded-lg border border-gray-700 bg-gray-900 px-4 py-2 text-sm font-medium text-gray-300 hover:text-gray-100 hover:border-gray-600 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-900 px-4 py-2 text-sm font-medium text-gray-300 hover:text-gray-100 hover:border-gray-600 transition-colors"
               >
                 View source on GitHub
+                <ExternalLinkIcon />
               </a>
             </div>
           </section>
@@ -86,7 +96,7 @@ export function AboutView({ onBack }: AboutViewProps) {
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
               {FEATURES.map((f) => (
-                <div key={f.label} className="rounded-xl border border-gray-800 bg-gray-900 p-5 space-y-2">
+                <div key={f.label} className="glass-card p-5 space-y-2">
                   <p className="text-sm font-semibold text-gray-100">{f.label}</p>
                   <p className="text-xs leading-6 text-gray-400">{f.body}</p>
                 </div>
@@ -95,7 +105,7 @@ export function AboutView({ onBack }: AboutViewProps) {
           </section>
 
           {/* BYOK */}
-          <section className="rounded-xl border border-blue-900/40 bg-blue-950/20 p-6 sm:p-8 space-y-3">
+          <section className="glass-card glass-card-accent p-6 sm:p-8 space-y-3">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-blue-400">Bring your own keys</p>
             <h2 className="text-xl sm:text-2xl font-semibold text-gray-100">Your keys never leave your device.</h2>
             <p className="text-sm leading-7 text-gray-400 max-w-2xl">
@@ -139,7 +149,7 @@ export function AboutView({ onBack }: AboutViewProps) {
           </section>
 
           {/* CTA */}
-          <section className="rounded-xl border border-gray-800 bg-gray-900 p-6 sm:p-8 space-y-4">
+          <section className="glass-card p-6 sm:p-8 space-y-4">
             <h2 className="text-xl sm:text-2xl font-semibold text-gray-100">Want the real thing?</h2>
             <p className="text-sm leading-7 text-gray-400 max-w-2xl">
               MAINS Lite is deliberately minimal — you can broadcast to every active AI or target just
@@ -155,19 +165,24 @@ export function AboutView({ onBack }: AboutViewProps) {
                 href="https://mains-ai.app/about"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-blue-600/40 bg-blue-600/10 px-4 py-2 text-sm font-semibold text-blue-400 hover:bg-blue-600/20 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-blue-600/40 bg-blue-600/10 px-4 py-2 text-sm font-semibold text-blue-400 hover:bg-blue-600/20 transition-colors"
               >
-                Learn about MAINS →
+                Learn about MAINS
+                <ExternalLinkIcon />
               </a>
               <a
                 href="https://mains-ai.app/demo"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-lg border border-gray-700 bg-gray-800 px-4 py-2 text-sm font-medium text-gray-300 hover:text-gray-100 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-800 px-4 py-2 text-sm font-medium text-gray-300 hover:text-gray-100 transition-colors"
               >
                 Try the demo
+                <ExternalLinkIcon />
               </a>
             </div>
+            <p className="text-[11px] text-gray-500">
+              Opens mains-ai.app in your browser — a separate site from this app.
+            </p>
           </section>
 
           {/* Privacy + footer-ish closing */}

@@ -24,3 +24,64 @@ body {
 .scrollbar-thin::-webkit-scrollbar-thumb {
   @apply bg-gray-700 rounded-full;
 }
+
+/* ── Glass card system ───────────────────────────────────────────────────────
+   Ported from the main MAINS site's own card styling (app/globals.css there)
+   so the About page's cards match mains-ai.app/lite exactly: near-transparent
+   fill, inset top-edge shimmer, deep ambient shadow, lift-on-hover. The accent
+   variant uses this app's own blue instead of MAINS's amber "system" color —
+   amber is already this app's own Anthropic provider color, so reusing it
+   here would misread as "this card is about Anthropic".
+───────────────────────────────────────────────────────────────────────────── */
+
+@layer components {
+  .glass-card {
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.025) 0%,
+      rgba(255, 255, 255, 0.008) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.50),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    transition:
+      transform      0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      box-shadow     0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      border-color   0.3s ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.65),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.13);
+  }
+
+  /* Blue glow — this app's own accent, used for the BYOK card */
+  .glass-card-accent {
+    border-color: rgba(59, 130, 246, 0.25);
+    background: linear-gradient(
+      145deg,
+      rgba(59, 130, 246, 0.07) 0%,
+      rgba(255, 255, 255, 0.008) 100%
+    );
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.50),
+      0 0 28px rgba(59, 130, 246, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .glass-card-accent:hover {
+    transform: translateY(-8px);
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.65),
+      0 0 48px rgba(59, 130, 246, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    border-color: rgba(59, 130, 246, 0.40);
+  }
+}
