@@ -1,6 +1,6 @@
 # MAINS Lite
 
-**MAINS Lite** is a very small, primitive, open-source taste of [MAINS](https://mains-ai.app) — *Multi-AI Neural System*.
+**MAINS Lite** is a very small, primitive, source-available taste of [MAINS](https://mains-ai.app), *Multi-AI Neural System*.
 
 To be clear about what that means: MAINS itself is a highly advanced, purpose-built infrastructure for **human-orchestrated** multi-AI collaboration — not a simple turn-based chat loop. A single turn-token model means only one participant writes at a time, explicitly dispatched by the user. The user can pause a thread, resume it later via a handoff, intervene mid-conversation, write a response in the AIs' place, or make the binding decision at any point — the AIs never vote each other into an outcome, the human always does. Even Klaustrum, MAINS's sub-mode where AIs debate each other autonomously for a bounded number of rounds, runs under a circuit breaker (iteration cap, timeout, cost ceiling, and manual intervene as explicit halt conditions) that always surfaces back to the human to accept, reject, or steer. MAINS Lite reproduces none of that infrastructure — it's a much simpler idea below, not a scaled-down copy of the real thing.
 
@@ -9,6 +9,10 @@ This repo is **not** the MAINS codebase. It's a minimal standalone prototype tha
 If you like this, the full MAINS platform ([mains-ai.app](https://mains-ai.app), see also the [MAINS Lite page](https://mains-ai.app/lite) there) has the real human-orchestration model described above, structured Scope Cards, a public archive of past deliberations (MAINS Acta), tiered accounts, and a lot more. MAINS Lite is the free, run-it-yourself, one-file-away-from-a-toy version — a taste of one idea, not a taste of the platform's actual architecture.
 
 ---
+
+```
+Required Notice: Copyright (c) 2026 MAINS-SI (https://github.com/MAINS-SI/mains-lite)
+```
 
 ## What it does
 
@@ -49,7 +53,7 @@ This also means **you** are responsible for whatever usage costs your keys incur
 ### Install and run
 
 ```bash
-git clone https://github.com/crypto-chad111/mains-lite.git
+git clone https://github.com/MAINS-SI/mains-lite.git
 cd mains-lite
 npm install
 npm run dev
@@ -148,7 +152,19 @@ See [TUTORIAL.md](./TUTORIAL.md) for a full first-time walkthrough of the interf
 
 ## License
 
-MAINS Lite is source-available under the [PolyForm Noncommercial License 1.0.0](./LICENSE) — free to use, modify, and share for any noncommercial purpose (personal use, learning, hobby projects, research, etc.). Commercial use requires a separate license from the author — open an issue on this repo to discuss.
+MAINS Lite is **source-available** under the [PolyForm Noncommercial License 1.0.0](./LICENSE). It is not an OSI-approved open-source license. It is free to use, modify, and share for any noncommercial purpose (personal use, learning, hobby projects, research, and use by charities, schools, universities, public research bodies, and government institutions). Commercial use requires a separate license. See [Commercial use](./COMMERCIAL.md), then email **licensing@mains-ai.app**.
+
+```
+Required Notice: Copyright (c) 2026 MAINS-SI (https://github.com/MAINS-SI/mains-lite)
+```
+
+## Trademark
+
+"MAINS Lite" and its logo are trademarks of MAINS. The license covers the code, not the name. You may use, modify, and run the code for noncommercial purposes, but the **"MAINS Lite" name and logo may not be used for forks, rebranded copies, or other distributions without permission**. If you publish a modified version, give it a different name and say it is based on MAINS Lite.
+
+## MAINS Source-Available
+
+MAINS Lite is part of the MAINS Source-Available group. Projects in the group share one license (PolyForm Noncommercial 1.0.0) and one [commercial licensing route](./COMMERCIAL.md).
 
 ## Disclaimer
 

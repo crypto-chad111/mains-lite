@@ -1,10 +1,8 @@
 # MAINS Lite — Build Plan
 
 This is the sprint tracker for **this repo only**. MAINS Lite is a separate
-product from the main MAINS platform (github.com/crypto-chad111/MAINS,
-private) — it has its own history, its own roadmap, and its own launch
-track. You shouldn't need to open the main MAINS repo's `BUILD-PLAN.md` to
-know what's going on here.
+product from the main MAINS platform. It has its own history, its own
+roadmap, and its own launch track.
 
 ## How to read this file
 
@@ -22,7 +20,7 @@ know what's going on here.
 ```text
 Sprint 1  — MVP: BYOK multi-AI chat prototype ✅ SHIPPED
 Sprint 2  — Dark theme + critical bug fixes ✅ SHIPPED
-Sprint 3  — Open-source release (public repo, license, docs) ✅ SHIPPED
+Sprint 3  — Source-available release (public repo, license, docs) ✅ SHIPPED
 Sprint 4  — PWA + Play Store packaging prep ✅ SHIPPED
 Sprint 5  — Content accuracy pass (marketing + README copy) ✅ SHIPPED
 Sprint 6  — Hosting: lite.mains-ai.app live ✅ SHIPPED
@@ -71,13 +69,13 @@ repo):
 
 ---
 
-## Sprint 3 — Open-source release ✅ SHIPPED
+## Sprint 3 — Source-available release ✅ SHIPPED
 
 **Goal:** Ship this as its own public, licensed, documented project.
 
-- New public repo: github.com/crypto-chad111/mains-lite
+- New public repo: github.com/MAINS-SI/mains-lite
 - `LICENSE`: PolyForm Noncommercial 1.0.0 — free for noncommercial use,
-  commercial use requires a separate license from the founder
+  commercial use requires a separate license from MAINS-SI
 - `README.md`: what it is, BYOK disclaimer, install steps, a section for
   people who've never run a local dev server, Tailscale remote/mobile
   access instructions
@@ -175,7 +173,7 @@ Still open:
 
 ## Sprint 8 — UI polish: header title + input size ✅ SHIPPED
 
-**Goal:** Fix founder-reported visual bugs.
+**Goal:** Fix reported visual bugs.
 
 - The persistent chat header (post-onboarding) still read "MAINS Chat" —
   an earlier rename only caught the onboarding screen's heading because it
@@ -219,7 +217,7 @@ choice for a "works on mobile/PC/tablet" requirement.
 
 **UI entry points (as shipped):** `Save` and `Load` text buttons in the
 persistent chat header, next to `Clear`/`About`/`Keys` — not in the provider
-toggle row as originally sketched from the founder's screenshot. Session
+toggle row as originally sketched from a screenshot. Session
 controls only appear once at least one API key is saved (same gating as
 `Clear`), since there's nothing meaningful to save/load before that. `Load`
 opens a hidden `<input type="file">` via a ref.

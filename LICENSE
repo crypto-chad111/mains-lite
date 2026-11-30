@@ -33,7 +33,7 @@ URL for them above, as well as copies of any plain-text lines
 beginning with `Required Notice:` that the licensor provided
 with the software. For example:
 
-> Required Notice: Copyright crypto-chad111 (https://github.com/crypto-chad111/mains-lite)
+> Required Notice: Copyright (c) 2026 MAINS-SI (https://github.com/MAINS-SI/mains-lite)
 
 ## Changes and New Works License
 
@@ -107,7 +107,7 @@ or nature of the software, under any kind of legal claim.***
 
 ## Definitions
 
-The **licensor** is crypto-chad111 (the copyright holder of MAINS Lite),
+The **licensor** is MAINS-SI (the copyright holder of MAINS Lite),
 and the **software** is the software the licensor makes available under
 these terms, including MAINS Lite and all of its source code.
 
@@ -139,4 +139,6 @@ to it, bundling it into a paid product or service, or offering it as
 a hosted/managed service to third parties for a fee — is **not** a
 permitted purpose under this license and requires a separate written
 commercial license from the licensor. Reach out via the GitHub repository
-(https://github.com/crypto-chad111/mains-lite) to discuss commercial terms.
+(https://github.com/MAINS-SI/mains-lite) to discuss commercial terms.
+
+Required Notice: Copyright (c) 2026 MAINS-SI (https://github.com/MAINS-SI/mains-lite)
