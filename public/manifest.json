@@ -1,7 +1,7 @@
 {
   "name": "MAINS Lite",
   "short_name": "MAINS Lite",
-  "description": "A minimal, open-source, BYOK multi-AI chat — talk to OpenAI, Anthropic, Gemini, and Groq at once. Keys stay on your device.",
+  "description": "A minimal, source-available, BYOK multi-AI chat — talk to OpenAI, Anthropic, Gemini, and Groq at once. Keys stay on your device.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

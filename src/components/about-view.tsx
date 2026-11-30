@@ -1,12 +1,12 @@
 "use client"
 
 /**
- * About view — adapted from mains-ai.app/lite's marketing copy (the founder
- * wrote that page's content; this is the same text re-themed with this
- * app's own dark Tailwind palette instead of the marketing site's CSS-variable
- * classes, which don't exist here). Every link from the original is kept
- * except the marketing site's own shared footer (privacy/tos/contact for the
- * MAIN platform) — this app has its own /privacy instead, linked below.
+ * About view, adapted from mains-ai.app/lite's marketing copy. This is the
+ * same text re-themed with this app's own dark Tailwind palette instead of
+ * the marketing site's CSS-variable classes, which don't exist here. Every
+ * link from the original is kept except the marketing site's own shared
+ * footer (privacy/tos/contact for the MAIN platform). This app has its own
+ * /privacy instead, linked below.
  */
 
 interface AboutViewProps {
@@ -65,7 +65,7 @@ export function AboutView({ onBack }: AboutViewProps) {
           <section className="space-y-4">
             <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-500">MAINS Lite</p>
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-100 leading-tight">
-              A free, open-source taste of MAINS.
+              A free, source-available taste of MAINS.
             </h1>
             <p className="text-sm sm:text-base leading-7 text-gray-400 max-w-2xl">
               MAINS Lite is a small, primitive, bring-your-own-key chat client that puts multiple AI
@@ -77,7 +77,7 @@ export function AboutView({ onBack }: AboutViewProps) {
             </p>
             <div className="pt-1">
               <a
-                href="https://github.com/crypto-chad111/mains-lite"
+                href="https://github.com/MAINS-SI/mains-lite"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg border border-gray-700 bg-gray-900 px-4 py-2 text-sm font-medium text-gray-300 hover:text-gray-100 hover:border-gray-600 transition-colors"
@@ -125,7 +125,7 @@ export function AboutView({ onBack }: AboutViewProps) {
             </h2>
             <div className="space-y-3 text-sm leading-7 text-gray-400">
               <p>
-                MAINS Lite is fully open source and source-available (PolyForm Noncommercial) — clone
+                MAINS Lite is source-available under the PolyForm Noncommercial license. Clone
                 it, run <code className="text-gray-300">npm install &amp;&amp; npm run dev</code>, and
                 you&apos;re chatting locally on your own machine in a few minutes. The repo&apos;s README
                 walks through it step by step, including a section for people who&apos;ve never run a
@@ -191,7 +191,7 @@ export function AboutView({ onBack }: AboutViewProps) {
               <a href="/privacy" className="text-blue-400 hover:underline">Privacy policy</a>
               {" · "}
               <a
-                href="https://github.com/crypto-chad111/mains-lite"
+                href="https://github.com/MAINS-SI/mains-lite"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-400 hover:underline"
@@ -204,7 +204,7 @@ export function AboutView({ onBack }: AboutViewProps) {
               release.
             </p>
             <p className="text-[11px] text-gray-600">
-              © {new Date().getFullYear()} MAINS Lite · v{process.env.NEXT_PUBLIC_APP_VERSION ?? "1.0.0"}
+              © {new Date().getFullYear()} MAINS-SI · MAINS Lite · v{process.env.NEXT_PUBLIC_APP_VERSION ?? "1.0.0"}
             </p>
           </section>
         </div>

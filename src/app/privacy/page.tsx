@@ -42,10 +42,10 @@ export default function PrivacyPage() {
         <p>
           No accounts, no tracking scripts, no analytics, no cookies, no
           server-side logs of your keys or messages — because there is no
-          server. This app is open source; you can read exactly what it does
+          server. This app is source-available; you can read exactly what it does
           at{" "}
-          <a className="text-blue-400 hover:underline" href="https://github.com/crypto-chad111/mains-lite" target="_blank" rel="noopener noreferrer">
-            github.com/crypto-chad111/mains-lite
+          <a className="text-blue-400 hover:underline" href="https://github.com/MAINS-SI/mains-lite" target="_blank" rel="noopener noreferrer">
+            github.com/MAINS-SI/mains-lite
           </a>.
         </p>
 
@@ -60,8 +60,8 @@ export default function PrivacyPage() {
         <h2 className="text-lg font-semibold text-gray-100 mt-8">Contact</h2>
         <p>
           Questions or concerns? Open an issue at{" "}
-          <a className="text-blue-400 hover:underline" href="https://github.com/crypto-chad111/mains-lite/issues" target="_blank" rel="noopener noreferrer">
-            github.com/crypto-chad111/mains-lite/issues
+          <a className="text-blue-400 hover:underline" href="https://github.com/MAINS-SI/mains-lite/issues" target="_blank" rel="noopener noreferrer">
+            github.com/MAINS-SI/mains-lite/issues
           </a>.
         </p>
       </div>

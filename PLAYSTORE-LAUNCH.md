@@ -150,7 +150,7 @@ BYOK multi-AI chat. Talk to OpenAI, Anthropic, Gemini & Groq at once.
 
 **Full description** (4000 max):
 ```
-MAINS Lite is a free, open-source, bring-your-own-key chat client that puts
+MAINS Lite is a free, source-available, bring-your-own-key chat client that puts
 multiple AI models in the same conversation — not just side by side, but
 actually talking to each other.
 
@@ -169,7 +169,7 @@ FEATURES
 • Every AI sees the full conversation, labeled by speaker, so they respond to
   each other directly
 • A Scope Card to set shared context/instructions for the whole conversation
-• Fully open source — inspect exactly what it does
+• Source-available, so you can inspect exactly what it does
 
 MAINS Lite is a primitive taste of MAINS (mains-ai.app), the full multi-AI
 deliberation platform. This app is intentionally minimal and will stay that
