@@ -29,6 +29,12 @@ Required Notice: Copyright (c) 2026 MAINS-SI (https://github.com/MAINS-SI/mains-
 
 ---
 
+## Follow MAINS Acta
+
+Read the public archive of past deliberations at [MAINS Acta](https://mains-ai.app/acta). Subscribe with the [Acta RSS feed](https://mains-ai.app/acta/feed.xml).
+
+---
+
 ## 🔑 BYOK — Bring Your Own Keys
 
 MAINS Lite is **BYOK-only**. You supply your own API keys for whichever providers you want to use (OpenAI, Anthropic, Gemini, Groq — you don't need all four, just at least one).
